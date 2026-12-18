@@ -1,0 +1,399 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #f5f7fb;
+    color: #172b4d;
+    font-family: Arial, sans-serif;
+}
+
+.header {
+    height: 75px;
+    background: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 7%;
+    box-shadow: 0 2px 15px #00000008;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: 900;
+    color: #142b4d;
+    text-decoration: none;
+    letter-spacing: -1px;
+}
+
+.logo span {
+    color: #168cff;
+}
+
+nav {
+    display: flex;
+    gap: 28px;
+}
+
+nav a {
+    color: #526078;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+    border-radius: 9px;
+    font-weight: bold;
+}
+
+.add-button {
+    background: #1769d2;
+    color: white;
+    padding: 13px 19px;
+}
+
+.hero {
+    margin: 35px auto;
+    width: 86%;
+    min-height: 390px;
+    background: linear-gradient(120deg, #102342, #174f91);
+    border-radius: 22px;
+    padding: 65px;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    overflow: hidden;
+}
+
+.hero-content {
+    max-width: 650px;
+    position: relative;
+    z-index: 1;
+}
+
+.tag {
+    color: #70c2ff;
+    font-size: 12px;
+    letter-spacing: 3px;
+    font-weight: bold;
+}
+
+.hero h1 {
+    font-size: clamp(35px, 5vw, 58px);
+    line-height: 1.15;
+    margin: 20px 0;
+}
+
+.hero h1 span {
+    color: #55b7ff;
+}
+
+.hero p {
+    color: #d0deee;
+    line-height: 1.7;
+    max-width: 530px;
+}
+
+.search {
+    display: flex;
+    background: white;
+    padding: 7px;
+    border-radius: 11px;
+    margin-top: 28px;
+    max-width: 510px;
+}
+
+.search input {
+    flex: 1;
+    min-width: 0;
+    padding: 12px;
+    border: none;
+    outline: none;
+    font-size: 14px;
+}
+
+.search button {
+    background: #168cff;
+    color: white;
+    padding: 12px 25px;
+}
+
+.hero-note {
+    color: #a9c7e8;
+    font-size: 12px;
+    margin-top: 18px;
+}
+
+.hero-symbol {
+    font-size: 270px;
+    font-weight: 900;
+    color: #ffffff12;
+    margin-right: 25px;
+}
+
+.section {
+    width: 86%;
+    margin: 55px auto;
+}
+
+.section h2 {
+    font-size: 25px;
+    margin-bottom: 25px;
+}
+
+.categories {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 15px;
+}
+
+.category {
+    background: white;
+    border-radius: 14px;
+    padding: 25px 10px;
+    text-align: center;
+    font-size: 29px;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.category:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 25px #10234212;
+}
+
+.category span {
+    display: block;
+    font-size: 13px;
+    margin-top: 12px;
+    color: #40516a;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.reset {
+    background: none;
+    color: #1677db;
+}
+
+.products {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.product {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 3px 15px #00000008;
+    transition: .2s;
+}
+
+.product:hover {
+    transform: translateY(-4px);
+}
+
+.product-image {
+    height: 160px;
+    background: #e9f1fb;
+    display: grid;
+    place-items: center;
+    font-size: 65px;
+}
+
+.product-info {
+    padding: 18px;
+}
+
+.product-category {
+    color: #168cff;
+    font-size: 12px;
+}
+
+.product h3 {
+    margin: 10px 0;
+    font-size: 16px;
+}
+
+.product strong {
+    font-size: 20px;
+    color: #153b70;
+}
+
+.product p {
+    color: #8792a3;
+    font-size: 12px;
+    margin-top: 12px;
+}
+
+footer {
+    background: #102342;
+    color: #bdcbe0;
+    padding: 35px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+}
+
+footer .logo {
+    color: white;
+}
+
+@media (max-width: 850px) {
+    nav {
+        display: none;
+    }
+
+    .hero {
+        padding: 35px 25px;
+    }
+
+    .hero-symbol {
+        display: none;
+    }
+
+    .categories {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .products {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 500px) {
+    .header {
+        padding: 0 5%;
+    }
+
+    .add-button {
+        padding: 11px;
+        font-size: 11px;
+    }
+
+    .hero, .section {
+        width: 92%;
+    }
+
+    .hero {
+        padding: 30px 20px;
+    }
+
+    .categories {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .products {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+    }
+
+    .product-image {
+        height: 120px;
+    }
+
+    .product-info {
+        padding: 12px;
+    }
+
+    footer {
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+    }
+}
+.auth-modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.85);
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+
+.auth-box {
+  background: #101d35;
+  border: 1px solid #168cff;
+  border-radius: 18px;
+  padding: 30px;
+  width: 90%;
+  max-width: 380px;
+  text-align: center;
+  color: white;
+}
+
+.auth-box h2 {
+  color: #35aaff;
+  font-size: 30px;
+}
+
+.auth-box input {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  margin: 15px 0;
+  padding: 13px;
+  border-radius: 8px;
+  border: 1px solid #345477;
+  background: #071326;
+  color: white;
+}
+
+.auth-box button:not(.auth-close) {
+  width: 100%;
+  padding: 13px;
+  background: #168cff;
+  border: none;
+  border-radius: 8px;
+  color: white;
+  cursor: pointer;
+}
+
+.auth-close {
+  float: right;
+  background: transparent;
+  border: none;
+  color: white;
+  font-size: 25px;
+  cursor: pointer;
+}
+.account-buttons {
+  display: flex !important;
+  gap: 12px;
+  justify-content: center;
+  align-items: center;
+  margin: 15px 0;
+  position: relative;
+  z-index: 10000;
+}
+
+.account-buttons button {
+  display: inline-block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  min-width: 100px;
+  padding: 11px 20px;
+  border-radius: 8px;
+  border: 1px solid #168cff;
+  background: #168cff;
+  color: white !important;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.account-buttons button:last-child {
+  background: #168cff;
+}

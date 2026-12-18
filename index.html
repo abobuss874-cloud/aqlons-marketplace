@@ -1,0 +1,135 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AQLONS — Международный маркетплейс</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="account-buttons">
+  <button type="button" onclick="openLogin()">Войти</button>
+  <button type="button" onclick="openRegister()">Регистрация</button>
+</div>
+<header class="header">
+    <a class="logo" href="#">AQLONS<span>.</span></a>
+    <nav>
+        <a href="#">Главная</a>
+        <a href="#categories">Категории</a>
+        <a href="#products">Объявления</a>
+    </nav>
+    <button class="add-button" onclick="addAd()">+ Разместить объявление</button>
+</header>
+
+<main>
+    <section class="hero">
+        <div class="hero-content">
+            <span class="tag">YOUR WORLD. YOUR MARKET.</span>
+            <h1>Найди всё.<br><span>Продай что угодно.</span></h1>
+            <p>Покупай и продавай товары, находи выгодные предложения и открывай новые возможности вместе с AQLONS.</p>
+
+            <div class="search">
+                <input id="searchInput" type="text" placeholder="Что вы ищете?">
+                <button onclick="searchProducts()">Найти</button>
+            </div>
+            <div class="hero-note">Просто. Удобно. В любой точке мира.</div>
+        </div>
+        <div class="hero-symbol">A</div>
+    </section>
+
+    <section class="section" id="categories">
+        <h2>Популярные категории</h2>
+        <div class="categories">
+            <div class="category" onclick="filterCategory('Электроника')">📱<span>Электроника</span></div>
+            <div class="category" onclick="filterCategory('Автомобили')">🚗<span>Автомобили</span></div>
+            <div class="category" onclick="filterCategory('Недвижимость')">🏠<span>Недвижимость</span></div>
+            <div class="category" onclick="filterCategory('Одежда')">👕<span>Одежда</span></div>
+            <div class="category" onclick="filterCategory('Для дома')">🛋️<span>Для дома</span></div>
+            <div class="category" onclick="filterCategory('Работа')">💼<span>Работа</span></div>
+        </div>
+    </section>
+
+    <section class="section" id="products">
+        <div class="section-heading">
+            <h2>Свежие объявления</h2>
+            <button class="reset" onclick="showAll()">Все объявления →</button>
+        </div>
+
+        <div class="products" id="productList">
+            <article class="product" data-category="Электроника">
+                <div class="product-image">📱</div>
+                <div class="product-info">
+                    <span class="product-category">Электроника</span>
+                    <h3>Смартфон нового поколения</h3>
+                    <strong>$450</strong>
+                    <p>Ташкент, Узбекистан</p>
+                </div>
+            </article>
+
+            <article class="product" data-category="Автомобили">
+                <div class="product-image">🚙</div>
+                <div class="product-info">
+                    <span class="product-category">Автомобили</span>
+                    <h3>Современный автомобиль</h3>
+                    <strong>$12 500</strong>
+                    <p>Самарканд, Узбекистан</p>
+                </div>
+            </article>
+
+            <article class="product" data-category="Для дома">
+                <div class="product-image">💻</div>
+                <div class="product-info">
+                    <span class="product-category">Для дома</span>
+                    <h3>Ноутбук для работы</h3>
+                    <strong>$680</strong>
+                    <p>Берлин, Германия</p>
+                </div>
+            </article>
+
+            <article class="product" data-category="Одежда">
+                <div class="product-image">👟</div>
+                <div class="product-info">
+                    <span class="product-category">Одежда</span>
+                    <h3>Стильные кроссовки</h3>
+                    <strong>$75</strong>
+                    <p>Стамбул, Турция</p>
+                </div>
+            </article>
+        </div>
+        <p id="emptyMessage" hidden>Объявлений не найдено.</p>
+    </section>
+</main>
+
+<footer>
+    <a class="logo" href="#">AQLONS<span>.</span></a>
+    <p>© 2026 AQLONS. Все права защищены.</p>
+    <p>BUY. SELL. DISCOVER.</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase.js"></script>
+<script src="auth.js"></script>
+<script src="script.js"></script>
+<!-- AQLONS Registration -->
+<div id="registerModal" class="auth-modal">
+  <div class="auth-box">
+    <button class="auth-close" onclick="closeRegister()">×</button>
+
+    <h2>AQLONS</h2>
+    <p>Создай свой аккаунт</p>
+
+    <input type="email" id="regEmail" placeholder="Твой Email">
+
+    <input type="password" id="regPassword" placeholder="Пароль">
+
+    <button onclick="registerUser(
+      document.getElementById('regEmail').value,
+      document.getElementById('regPassword').value
+    )">
+      Создать аккаунт
+    </button>
+  </div>
+</div>
+</body>
+</html>
