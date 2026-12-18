@@ -1,10 +1,11 @@
 
+
 async function registerUser(email, password) {
  const { data, error } = await supabaseClient.auth.signUp({
   email: email,
   password: password,
   options: {
-    emailRedirectTo: "http://127.0.0.1:5500/index.html"
+  emailRedirectTo: "https://abobuss874-cloud.github.io/aqlons-marketplace/"
   }
 });
 
